@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:flex;justify-content:center;align-items:flex-start;padding:24px;background:#15101f;min-height:100vh;">
+<div data-lobby-root="1" style="position:relative;flex:none;width:1600px;height:720px;overflow:hidden;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6);background:url('uploads/bg.png') center/cover no-repeat,#3f1a72;font-family:'Noto Sans TC',sans-serif;user-select:none;">
+
+  <!-- starry bottom glow -->
+  <div style="position: absolute; left: 0; right: 0; bottom: -1px; height: 34%; background: radial-gradient(80% 120% at 50% 120%,rgba(255,180,255,.35),transparent 70%); pointer-events: none"></div>
+
+  <!-- 顯示安全區 1280×720 置中 -->
+  <div style="position:absolute;left:160px;top:0;width:1280px;height:720px;">
+
+  <!-- ========== TOP BAR (gradient, blends into background) ========== -->
+  <div style="position: absolute; left: 0; top: 0; height: 13%; display: flex; align-items: center; gap: 10px; padding: 0 10px; background: linear-gradient(180deg,rgba(40,18,80,.85),rgba(60,26,110,.35) 70%,rgba(60,26,110,0)); z-index: 20; width: 100%">
+
+    <!-- avatar -->
+    <div style="position:relative;flex:none;width:74px;height:74px;">
+      <div style="width:74px;height:74px;border-radius:50%;border:2.5px solid #ffce55;overflow:hidden;background:#241640;">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="slot-avatar-main" shape="circle" placeholder="頭像" hint-size="100%,100%"></x-import>
+      </div>
+    </div>
+
+    <!-- name + level -->
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:3px;flex:none;">
+      <div style="font-size: 25px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000">這裡是暱稱</div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;align-items:center;gap:5px;">
+          <span onClick="{{ openVip }}" style="cursor:pointer;width: 49px; height: 32px; background: url(&quot;./2_silver-mrixs7zi.png&quot;) center / cover no-repeat"></span>
+          <div style="display:flex;flex-direction:column;gap:4px;margin-left:2px;">
+            <div style="display:flex;align-items:center;gap:5px;">
+              <img src="uploads/lv.png" style="width:33px;height:28.5px;object-fit:contain;"><span style="font-size:22px;font-weight:900;color:#ffe27a;text-shadow:0 1px 2px #000;">1065</span>
+            </div>
+            <div style="width:100%;height:2px;background:linear-gradient(90deg,rgba(255,206,85,.9),rgba(255,206,85,0));"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- currencies -->
+    <div style="display:flex;align-items:center;gap:12px;margin-left:4px;flex:none;">
+      <div style="display:flex;align-items:center;gap:6px;"><img src="uploads/C_gold.0000.png" alt="金幣" style="width: 64px; height: 59px; object-fit: contain"><span style="font-size:25px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000;margin-left:-13px;">97,042</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><img src="uploads/C_sliver.0000.png" alt="銀幣" style="width: 64px; height: 59px; object-fit: contain"><span style="font-size:25px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000;margin-left:-13px;">2.62M</span></div>
+      <div style="display:flex;align-items:center;gap:6px;"><img src="uploads/A2_copper.0000.png" alt="銅幣" style="width: 64px; height: 59px; object-fit: contain"><span style="font-size:25px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000;margin-left:-13px;">3.41M</span></div>
+    </div>
+
+    <div style="flex:1;"></div>
+
+    <!-- right buttons: 喇叭 + 公告 排行 導引 保留 設定 -->
+    <div style="display:flex;align-items:center;gap:11px;flex:none;border-radius:10px;padding:3px 8px;">
+      <div data-draggable="1" onClick="{{ openActivity }}" style="cursor: pointer; width: 89.9px; height: 79.6px; border-radius: 9px; background: url(&quot;./icon_gamemsg-mrk51mzz-givg.png&quot;) center / cover no-repeat; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #E0DBCD; text-shadow: 0 1px 2px #000"><br></div>
+      <div data-draggable="1" style="width: 89.9px; height: 79.6px; border-radius: 9px; background: url(&quot;./icon_ranking-mrixm3fb.png&quot;) center / cover no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"></div>
+      
+      <div data-draggable="1" style="width: 89.9px; height: 79.6px; border-radius: 9px; background: url(&quot;./icon_guide-mrixmmmf.png&quot;) center / cover no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"></div>
+      <div data-draggable="1" style="width: 89.9px; height: 79.6px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: url(&quot;./icon_options-mrixorxs.png&quot;) center / cover no-repeat"></div>
+    </div>
+
+    <!-- logo + date/time -->
+    <div style="display:flex;align-items:center;gap:8px;flex:none;">
+      <div data-draggable="1" style="padding: 4px 11px; border-radius: 15px; background: url(&quot;./logo-mrixpga9.png&quot;) center / cover no-repeat; font-size: 20px; font-weight: 900; color: #fff; text-shadow: 0 1px 2px #600; letter-spacing: 1px; width: 75px; height: 40px"></div>
+      <div data-draggable="1" style="display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:14px;font-weight:700;color:#ffe27a;text-shadow:0 1px 2px #000;line-height:1.3;">2026/07/13</div>
+        <div style="font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000;line-height:1.3;display:flex;align-items:flex-end;">15:46<img src="uploads/newsignal_04.png" alt="訊號" style="width:22px;height:22px;object-fit:contain;flex:none;margin-left:6px;"></div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- ========== 馬上有錢 panel ========== -->
+  <!-- ========== 彩金推播 panel ========== -->
+  <div style="position: absolute; left: 995px; top: 97px; width: 278px; height: 68px; border-radius: 9px; background: linear-gradient(180deg,rgba(255,207,94,.55),rgba(232,151,28,.55)); border: 2px solid rgba(255,230,166,.55); box-shadow: 0 3px 8px rgba(0,0,0,.5); display: flex; align-items: center; padding: 6px 8px; gap: 8px; z-index: 15; overflow: hidden; transform:{{ jackpotTransform }};opacity:{{ jackpotOpacity }};transition:transform .3s ease,opacity .3s ease;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:none;">
+      <div style="width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid #fff;background:#241640;">
+        <img src="{{ jackpotAvatarSrc }}" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div style="font-size:14px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap;">{{ jackpotNickname }}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center;min-width:0;flex:1;gap:2px;">
+      <div style="font-size: 18px; font-weight: 900; color: #fff; text-shadow: 0 1px 2px #000; line-height: 1.2; text-align: center">{{ jackpotGame }}</div>
+      <div style="border-radius:5px;background:rgba(74,44,20,.5);padding:2px 8px;text-align:center;">
+        <span style="font-size:16px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000;">{{ jackpotAmount }}</span>
+      </div>
+    </div>
+  </div>
+  <!-- ========== chat channel bar ========== -->
+  <div style="position: absolute; left: 182px; top: 544px; width: 700px; height: calc(5% + 5px); border-radius: 16px; background: linear-gradient(180deg,#3a1f6e,#1e0f3a); border: 1.5px solid rgba(255,255,255,.6); display: flex; align-items: center; gap: 8px; padding: 0 12px; z-index: 15; overflow: hidden;">
+    <span style="width:24px;height:24px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0d0ff,#7a4fd8);display:flex;align-items:center;justify-content:center;box-shadow:0 0 6px rgba(180,120,255,.8);">
+      <span style="width:14px;height:11px;background:#fff;border-radius:7px 7px 7px 2px;display:block;"></span>
+    </span>
+    <span style="font-size:17px;font-weight:400;color:#ffb03a;flex:none;">{{ marqueeChannel }}</span>
+    <span style="font-size:17px;font-weight:400;color:#ffe27a;flex:none;">{{ marqueeName }}</span>
+    <span style="font-size:17px;font-weight:400;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ marqueeText }}</span>
+  </div>
+
+  <!-- ========== GAME CARDS · horizontal drag-scroller, auto-extends ========== -->
+  <div id="game-scroller" style="position:absolute;left:{{ gameLeft }};top:calc(17% - 35px);width:{{ gameWidth }};height:65.5%;overflow-x:auto;overflow-y:hidden;cursor:grab;z-index:5;transition:left .3s ease,width .3s ease;">
+    <div style="display: flex; align-items: center; gap: 16px; height: 451px; padding: 0 12px; width: 6692px">
+      <sc-for list="{{ displayColumns }}" as="col" hint-placeholder-count="5">
+        <sc-if value="{{ col.tall }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:none;width:176px;height:429px;position:relative;border-radius:10px;overflow:hidden;border:2px solid transparent;background:transparent;">
+            <sc-if value="{{ col.hasSlot }}" hint-placeholder-val="{{ true }}" style="font-size: 16px">
+              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ col.id }}" shape="rect" placeholder="{{ col.ph }}" hint-size="100%,100%"></x-import>
+            </sc-if>
+            <sc-if value="{{ col.art }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;left:0;top:0;right:0;bottom:0;border-radius:10px;background:{{ col.artBg }};display:flex;align-items:center;justify-content:center;">
+                <div style="font-size:72px;font-weight:900;color:rgba(255,255,255,.95);text-shadow:0 4px 14px rgba(0,0,0,.55);letter-spacing:4px;">{{ col.glyph }}</div>
+              </div>
+            </sc-if>
+            <div style="position:absolute;left:50%;bottom:8px;transform:translateX(-50%);padding:3px 16px;border-radius:9px;background:linear-gradient(180deg,rgba(62,22,10,.94),rgba(28,8,4,.94));border:1.5px solid #ffce55;font-weight:900;font-size:20px;color:#ffe9b0;text-shadow:0 1px 2px #000;white-space:nowrap;text-align:center;pointer-events:none;">{{ col.name }}</div>
+            <div style="position:absolute;top:12px;right:4px;width:33.6px;height:33.6px;background:url('uploads/download-spin-nobg2.png') center/contain no-repeat;pointer-events:none;"></div>
+            
+            <sc-if value="{{ col.allCoin }}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; left: 104px; width: 69px; height: 48px; background: url('uploads/sel_coin_05.png') center/contain no-repeat; pointer-events: none; top: 334px"></div>
+            </sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ col.stack }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:none;width:176px;height:429px;display:flex;flex-direction:column;gap:21px;">
+            <div style="position:relative;height:199px;border-radius:9px;overflow:hidden;border:2px solid transparent;background:transparent;">
+              <sc-if value="{{ col.hasSlot }}" hint-placeholder-val="{{ true }}">
+                <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ col.topId }}" shape="rect" placeholder="{{ col.topPh }}" hint-size="100%,100%"></x-import>
+              </sc-if>
+              <sc-if value="{{ col.art }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;left:0;top:0;right:0;bottom:0;border-radius:9px;background:{{ col.topArtBg }};display:flex;align-items:center;justify-content:center;">
+                  <div style="font-size:44px;font-weight:900;color:rgba(255,255,255,.95);text-shadow:0 3px 10px rgba(0,0,0,.55);letter-spacing:3px;">{{ col.topGlyph }}</div>
+                </div>
+              </sc-if>
+              <div style="position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:2px 12px;border-radius:8px;background:linear-gradient(180deg,rgba(62,22,10,.94),rgba(28,8,4,.94));border:1.5px solid #ffce55;font-weight:900;font-size:17px;color:#ffe9b0;text-shadow:0 1px 2px #000;white-space:nowrap;pointer-events:none;">{{ col.topName }}</div>
+              <div style="position:absolute;top:10px;right:3px;width:29.4px;height:29.4px;background:url('uploads/download-spin-nobg2.png') center/contain no-repeat;pointer-events:none;"></div>
+              <div style="position: absolute; bottom: 20px; right: 3px; width: 38px; height: 38px; background: url('uploads/sel_coin_01星幣.png') center/contain no-repeat; pointer-events: none"></div>
+            </div>
+            <div style="position:relative;height:209px;border-radius:9px;overflow:hidden;border:2px solid transparent;background:transparent;">
+              <sc-if value="{{ col.hasSlot }}" hint-placeholder-val="{{ true }}">
+                <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ col.botId }}" shape="rect" placeholder="{{ col.botPh }}" hint-size="100%,100%"></x-import>
+              </sc-if>
+              <sc-if value="{{ col.art }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;left:0;top:0;right:0;bottom:0;border-radius:9px;background:{{ col.botArtBg }};display:flex;align-items:center;justify-content:center;">
+                  <div style="font-size:44px;font-weight:900;color:rgba(255,255,255,.95);text-shadow:0 3px 10px rgba(0,0,0,.55);letter-spacing:3px;">{{ col.botGlyph }}</div>
+                </div>
+              </sc-if>
+              <div style="position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:2px 12px;border-radius:8px;background:linear-gradient(180deg,rgba(62,22,10,.94),rgba(28,8,4,.94));border:1.5px solid #ffce55;font-weight:900;font-size:17px;color:#ffe9b0;text-shadow:0 1px 2px #000;white-space:nowrap;pointer-events:none;">{{ col.botName }}</div>
+              <div style="position:absolute;top:10px;right:3px;width:29.4px;height:29.4px;background:url('uploads/download-spin-nobg2.png') center/contain no-repeat;pointer-events:none;"></div>
+              <div style="position: absolute; bottom: 20px; right: 3px; width: 38px; height: 38px; background: url('uploads/sel_coin_01星幣.png') center/contain no-repeat; pointer-events: none"></div>
+            </div>
+          </div>
+        </sc-if>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- preload active-state category images to prevent flash-blank on click -->
+  <div style="position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none;">
+    <img src="uploads/GameSortText_Slot5.png"><img src="uploads/GameSortText_Special5.png"><img src="uploads/GameSortText_fish5.png"><img src="uploads/GameSortText_table5.png"><img src="uploads/GameSortText_Rocket5.png"><img src="uploads/GameSortText_JP5.png"><img src="uploads/GameSortText_Classic5.png"><img src="uploads/刮刮卡icon.png">
+  </div>
+
+  <!-- ========== RIGHT MENU (collapsible) ========== -->
+  <div style="position:absolute;left:calc(2.7% - 20px);top:17.8%;width:9.8%;height:52%;display:flex;flex-direction:column;gap:10px;z-index:18;transition:transform .3s ease,opacity .3s ease;transform:{{ menuTransform }};opacity:{{ menuOpacity }};pointer-events:{{ menuPointerEvents }};">
+    <div onClick="{{ selectCat.slot }}" style="cursor:pointer;flex: 1; position: relative; border-radius: 8px; background: {{ slotBg }} center / cover no-repeat; border: 1.5px solid rgba(255,206,85,.7); display: flex; align-items: center; gap: 6px; padding-left: 8px; box-shadow: inset 0 1px 2px rgba(255,255,255,.2); border-style: none; width: 124px; height: 43.5px; border-width: 1.5px"></div>
+    <div onClick="{{ selectCat.special }}" style="cursor:pointer;flex: 1; position: relative; border-radius: 8px; background: {{ specialBg }} center / cover no-repeat; border: 1.5px solid #fff0b0; display: flex; align-items: center; gap: 6px; padding-left: 8px; box-shadow: inset 0 1px 2px rgba(255,255,255,.4); border-style: none; border-width: 1.5px"></div>
+    <div onClick="{{ selectCat.fish }}" style="cursor:pointer;flex: 1; position: relative; border-radius: 8px; background: {{ fishBg }} center / cover no-repeat; border: 1.5px solid rgba(255,206,85,.7); display: flex; align-items: center; gap: 6px; padding-left: 8px; box-shadow: inset 0 1px 2px rgba(255,255,255,.2); border-style: none"></div>
+    <div onClick="{{ selectCat.table }}" style="cursor:pointer;flex: 1; position: relative; border-radius: 8px; background: {{ tableBg }} center / cover no-repeat; border: 1.5px solid rgba(255,206,85,.7); display: flex; align-items: center; gap: 6px; padding-left: 8px; box-shadow: inset 0 1px 2px rgba(255,255,255,.2); border-style: none"><span style="font-size:17px;font-weight:900;color:#ffe9b0;text-shadow:0 1px 2px #000;"><br></span></div>
+    <div onClick="{{ selectCat.rocket }}" style="cursor:pointer;flex: 1; position: relative; border-radius: 8px; background: {{ rocketBg }} center / cover no-repeat; border: 1.5px solid rgba(255,206,85,.7); display: flex; align-items: center; gap: 6px; padding-left: 8px; box-shadow: inset 0 1px 2px rgba(255,255,255,.2); border-style: none"></div>
+    <div onClick="{{ selectCat.jp }}" style="cursor:pointer;flex: 1; position: relative; border-radius: 8px; background: {{ jpBg }} center / cover no-repeat; border: 1.5px solid rgba(255,206,85,.7); display: flex; align-items: center; gap: 6px; padding-left: 8px; box-shadow: inset 0 1px 2px rgba(255,255,255,.2); border-style: none"></div>
+    <div onClick="{{ selectCat.classic }}" style="cursor:pointer;flex: 1; position: relative; border-radius: 8px; background: {{ classicBg }} center / cover no-repeat; border: 1.5px solid rgba(255,206,85,.7); display: flex; align-items: center; gap: 6px; padding-left: 8px; box-shadow: inset 0 1px 2px rgba(255,255,255,.2); border-style: none"></div>
+    <div onClick="{{ selectCat.scratch }}" style="cursor:pointer;flex: 1; position: relative; border-radius: 8px; background: {{ scratchBg }} center / cover no-repeat; border: 1.5px solid rgba(255,206,85,.7); display: flex; align-items: center; gap: 6px; padding-left: 8px; box-shadow: inset 0 1px 2px rgba(255,255,255,.2); border-style: none"></div>
+    
+  </div>
+
+  <!-- chat bubble icon (white translucent) -->
+  <!-- chat bubble icon (white translucent, draggable) -->
+  <div id="chat-bubble-icon" style="position:absolute;left:{{ chatIconLeft }};top:{{ chatIconTop }};width:48px;height:48px;background:transparent;display:flex;align-items:center;justify-content:center;z-index:99;cursor:grab;">
+    <div style="position:relative;width:60px;height:48px;background:rgba(255,255,255,.55);border-radius:28px 28px 28px 6px;box-shadow:0 0 10px rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;gap:6px;pointer-events:none;">
+      <span style="width:8px;height:8px;border-radius:50%;background:rgba(58,58,176,.7);"></span>
+      <span style="width:8px;height:8px;border-radius:50%;background:rgba(58,58,176,.7);"></span>
+      <span style="width:8px;height:8px;border-radius:50%;background:rgba(58,58,176,.7);"></span>
+    </div>
+  </div>
+
+  <!-- menu toggle (slot icon) -->
+  <div id="menu-toggle-arrow" onClick="{{ toggleMenu }}" style="position: absolute; left: {{ toggleLeft }}; top: 324px; width: 23px; height: 48px; z-index: 25; cursor: pointer; transition: transform .3s ease; opacity: 1; pointer-events: auto; display:flex; align-items:center; justify-content:center;">
+    <img src="uploads/info_arrow_01.png" style="width:100%;height:100%;object-fit:contain;transform:{{ menuArrowFlip }};">
+  </div>
+
+  <!-- ========== BOTTOM BAR ========== -->
+  <div style="position:absolute;left:0;bottom:0;width:100%;height:18%;background:linear-gradient(180deg,rgba(30,14,58,0),rgba(24,10,48,.92) 45%);z-index:16;"></div>
+
+  <!-- 商城 medallion -->
+  <div style="position:absolute;left:0.3%;bottom:0.5%;width:11.9%;height:15.4%;z-index:17;">
+    <div style="position: absolute; left: -8px; top: -45px; background: url('uploads/xinstar_mall_1-efae9232.png') center/contain no-repeat; width: 202px; height: 196px" data-om-label="商城"></div>
+    <img src="uploads/xinstar_mall_1.png" style="position: absolute; left: -2px; right: 0; bottom: -19px; width: 199px; object-fit: contain; z-index: -1; height: 160px" data-om-label="商城bg">
+  </div>
+
+  <!-- bottom function items -->
+  <div style="position:absolute;left:calc(13.25% + 40px);bottom:1%;width:11%;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:17;transform:scale(1.8);transform-origin:center bottom;"><span style="width: 60px; height: 46px; border-radius: 8px; background: url(&quot;./btn_change1-mrkix45t-gme9.png&quot;) center / cover no-repeat"></span><span style="font-size: 10px; font-weight: 900; color: #ffe9b0; text-shadow: 0 1px 2px #000; white-space: nowrap">金庫&amp;兌換</span></div>
+
+  <!-- mailbox -->
+  <div style="position:absolute;left:calc(25.75% + 30.4px);bottom:calc(1% + 5px);width:11%;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:17;transform:scale(1.8);transform-origin:center bottom;">
+    
+    <span style="position: relative; width: 57px; height: 46px; display: inline-block"><img src="./--mrlpid0l-7m54.png" style="width: 68px; height: 52px; object-fit: contain" alt="-"></span><span style="position: relative; top: 2.78px; font-size: 10px; font-weight: 900; color: #ffe9b0; text-shadow: 0 1px 2px #000; white-space: nowrap; width: 40px; text-align: center">信箱</span>
+  </div>
+
+  <div style="position:absolute;left:calc(38.25% + 37.8px);bottom:1%;width:11%;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:17;transform:scale(1.8);transform-origin:center bottom;"><span style="width: 50px; height: 45px; border-radius: 8px; background: url(&quot;./icon_passnewbie--mrlft4ko-d81s.png&quot;) center / contain no-repeat; position: relative; top: 0px"></span><span style="font-size: 10px; font-weight: 900; color: #ffe9b0; text-shadow: 0 1px 2px #000; white-space: nowrap">新手通行證</span><span style="position: absolute; left: 51px; padding: 1px 6px; border-radius: 8px; background: linear-gradient(180deg,#8bff6a,#2a9a2a); border: 1px solid #dfffcf; font-size: 8px; font-weight: 900; color: #0a4d1e; top: 36px">可領取</span></div>
+
+  <div style="position:absolute;left:calc(50.75% + 35.2px);bottom:1%;width:11%;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:17;transform:scale(1.8);transform-origin:center bottom;"><span style="width: 50px; height: 45px; border-radius: 8px; background: url(&quot;./btn_pass5--mrlg2ig0-b8u3.png&quot;) center / contain no-repeat; position: relative"><span style="position: absolute; left: 6px; padding: 1px 6px; border-radius: 8px; background: linear-gradient(180deg,#8bff6a,#2a9a2a); border: 1px solid #dfffcf; font-size: 8px; font-weight: 900; color: #0a4d1e; top: 35px">可領取</span></span><span style="font-size: 10px; font-weight: 900; color: #ffe9b0; text-shadow: 0 1px 2px #000; white-space: nowrap">任務通行證</span></div>
+
+  <div style="position:absolute;left:calc(63.25% + 32.6px);bottom:1%;width:11%;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:17;transform:scale(1.8);transform-origin:center bottom;"><span style="width: 50px; height: 45px; border-radius: 8px; background: url(&quot;./btn_treasure5-mrj0yq0d.png&quot;) center / cover no-repeat; position: relative"><span style="position: absolute; left: 8px; padding: 1px 6px; border-radius: 8px; background: linear-gradient(180deg,#8bff6a,#2a9a2a); border: 1px solid #dfffcf; font-size: 8px; font-weight: 900; color: #0a4d1e; top: 35px">可領取</span></span><span style="font-size: 10px; font-weight: 900; color: #ffe9b0; text-shadow: 0 1px 2px #000; white-space: nowrap">每日挖寶</span></div>
+
+  <div style="position:absolute;left:calc(75.75% + 8px);bottom:1%;width:11%;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:17;transform:scale(1.8);transform-origin:center bottom;"><span style="width: 50px; height: 48px; border-radius: 8px; background: url(&quot;./icon_copper--mrlg530q-xwn5.png&quot;) center / contain no-repeat; position: relative"><span style="position: absolute; left: 3px; top: 38px; width: 46px; height: 16px; background: url('uploads/btn_board.png') center/100% 100% no-repeat"><span style="position: absolute; left: 10px; top: 1px; text-align: center; font-size: 9px; font-weight: 900; color: #fff; text-shadow: 0 1px 2px #000; white-space: nowrap">00:29</span></span></span><span style="font-size: 10px; font-weight: 900; color: #ffe9b0; text-shadow: 0 1px 2px #000; white-space: nowrap">銅幣</span></div>
+  <!-- guild icon (far right) -->
+  <div style="position: absolute; left: 1123px; width: 11%; display: flex; flex-direction: column; align-items: center; gap: 3px; z-index: 17; transform: scale(2.2); transform-origin: center bottom; top: 660px;">
+    <img src="./-2-mrlgb0xf-ono7.png" style="width: 61px; height: 40px" alt="公會"><span style="font-size: 10px; font-weight: 900; color: #ffe9b0; text-shadow: 0 1px 2px #000; white-space: nowrap; width: 42px; height: 20px; text-align: center">公會</span>
+    
+    
+  </div>
+
+  <!-- ========== ACTIVITY MODAL ========== -->
+  <sc-if value="{{ showActivity }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;top:0;width:100%;height:100%;z-index:60;background:radial-gradient(120% 100% at 50% 0%,#241146,#0e0620 70%);display:flex;">
+
+      <!-- close -->
+      <div onClick="{{ closeActivity }}" style="position:absolute;right:18px;top:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;cursor:pointer;z-index:10;">✕</div>
+
+      <!-- left icon rail -->
+      <div style="flex:none;width:96px;height:100%;display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:70px;background:rgba(10,4,24,.35);">
+        <div onClick="{{ selectActivityTab }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;">
+          <div style="width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#3a2a66,#1c1240);border:3px solid {{ activityBorder }};display:flex;align-items:center;justify-content:center;font-size:26px;">🎁</div>
+          <div style="font-size:13px;font-weight:900;color:{{ activityColor }};">活動</div>
+        </div>
+        <div onClick="{{ selectRecoTab }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;">
+          <div style="width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#3a2a66,#1c1240);border:3px solid {{ recoBorder }};display:flex;align-items:center;justify-content:center;font-size:24px;color:#ffd85a;">★</div>
+          <div style="font-size:13px;font-weight:900;color:{{ recoColor }};">推薦</div>
+        </div>
+        <div onClick="{{ selectNoticeTab }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;">
+          <div style="width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#3a2a66,#1c1240);border:3px solid {{ noticeBorder }};display:flex;align-items:center;justify-content:center;font-size:24px;color:#ffd85a;">📢</div>
+          <div style="font-size:13px;font-weight:900;color:{{ noticeColor }};">公告</div>
+        </div>
+      </div>
+
+      <!-- header ribbon -->
+      <div style="position:absolute;left:96px;top:16px;font-size:26px;font-weight:900;color:#ffe27a;letter-spacing:2px;text-shadow:0 2px 4px #000;display:flex;align-items:center;gap:10px;">
+        <span>{{ headerTitle }}</span>
+        <span style="color:#a86bff;font-size:20px;transform:skewX(-15deg);">///</span>
+      </div>
+
+      <!-- middle list column -->
+      <div style="flex:none;width:280px;height:100%;padding:70px 14px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;">
+
+        <sc-if value="{{ isActivityTab }}" hint-placeholder-val="{{ true }}">
+          <sc-for list="{{ newsItems }}" as="item" hint-placeholder-count="3">
+            <div onClick="{{ selectMoqian }}" style="cursor:pointer;position:relative;border-radius:6px;overflow:hidden;background:linear-gradient(90deg,rgba(90,40,150,.55),rgba(40,18,80,.35));display:flex;flex-direction:column;">
+              <img src="uploads/pasted-1784098892680-0.png" style="width:100%;height:90px;object-fit:cover;object-position:top;">
+              <div style="position:absolute;right:8px;top:6px;font-size:12px;color:#fff;opacity:.7;">✕</div>
+            </div>
+          </sc-for>
+          <sc-for list="{{ activityCategories }}" as="cat" hint-placeholder-count="5">
+            <div onClick="{{ cat.select }}" style="cursor:pointer;border-radius:8px;background:{{ cat.bg }};border:1.5px solid {{ cat.borderColor }};padding:12px;text-align:center;font-size:15px;font-weight:900;color:#ffe9b0;">{{ cat.label }}</div>
+          </sc-for>
+        </sc-if>
+
+        <sc-if value="{{ isRecoTab }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.25);border-radius:20px;padding:4px 10px 4px 4px;">
+            <div style="width:32px;height:32px;border-radius:50%;background:#2a5fd0;flex:none;"></div>
+            <div style="font-size:13px;font-weight:900;color:#8fff9a;">黨很大</div>
+            <div style="font-size:13px;font-weight:900;color:#fff;">1,616,500</div>
+          </div>
+          <div onClick="{{ selectFrog }}" style="cursor:pointer;border-radius:8px;background:{{ frogBg }};padding:8px 12px;display:flex;flex-direction:column;gap:4px;">
+            <span style="align-self:flex-start;padding:1px 8px;border-radius:4px;background:#e0263f;font-size:11px;font-weight:900;color:#fff;">HOT</span>
+            <span style="font-size:16px;font-weight:900;color:#fff;">青蛙大仙</span>
+          </div>
+          <sc-for list="{{ recoItems }}" as="item" hint-placeholder-count="5">
+            <div onClick="{{ item.select }}" style="cursor:pointer;border-radius:6px;background:{{ item.bg }};padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
+              <span style="align-self:flex-start;padding:1px 8px;border-radius:4px;background:#e0263f;font-size:11px;font-weight:900;color:#fff;">HOT</span>
+              <span style="font-size:15px;font-weight:700;color:#fff;">{{ item.label }}</span>
+            </div>
+          </sc-for>
+        </sc-if>
+
+        <sc-if value="{{ isNoticeTab }}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{ noticeItems }}" as="n" hint-placeholder-count="3">
+            <div onClick="{{ n.select }}" style="cursor:pointer;border-radius:6px;background:linear-gradient(90deg,rgba(90,40,150,.55),rgba(40,18,80,.35));border:1.5px solid {{ n.borderColor }};padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
+              <span style="font-size:15px;font-weight:700;color:#fff;">{{ n.title }}</span>
+              <span style="font-size:12px;color:#cbb8ee;">{{ n.date }}</span>
+            </div>
+          </sc-for>
+        </sc-if>
+
+      </div>
+
+      <!-- right main content -->
+      <div style="flex:1;position:relative;padding:70px 30px 30px;overflow:hidden;">
+
+        <sc-if value="{{ isCatMoqian }}" hint-placeholder-val="{{ true }}">
+          <img src="uploads/pasted-1784100047331-0.png" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;">
+        </sc-if>
+
+        <sc-if value="{{ isCatPass }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;font-size:48px;font-weight:900;color:#ffd85a;text-shadow:0 4px 10px #000;letter-spacing:6px;margin-bottom:10px;">任務通行證</div>
+          <div style="text-align:center;font-size:14px;font-weight:700;color:#ffe27a;margin-bottom:20px;">每日完成指定任務，即可累積進度領取豐富獎勵</div>
+          <div style="display:flex;gap:12px;">
+            <sc-for list="{{ passSteps }}" as="step" hint-placeholder-count="4">
+              <div style="flex:1;border-radius:10px;border:2px solid {{ step.done ? '#8bff6a' : '#ffce55' }};background:rgba(40,18,80,.5);padding:14px;text-align:center;">
+                <div style="font-size:14px;font-weight:900;color:#fff;margin-bottom:6px;">{{ step.name }}</div>
+                <div style="font-size:12px;color:#cbb8ee;margin-bottom:8px;">{{ step.desc }}</div>
+                <div style="font-size:12px;font-weight:900;color:{{ step.done ? '#8bff6a' : '#ffe9b0' }};">{{ step.status }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isCatCard }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;font-size:48px;font-weight:900;color:#ffd85a;text-shadow:0 4px 10px #000;letter-spacing:6px;margin-bottom:10px;">星城回饋卡</div>
+          <div style="text-align:center;font-size:14px;font-weight:700;color:#ffe27a;margin-bottom:20px;">累積遊玩天數，卡片等級越高回饋越多</div>
+          <div style="display:flex;gap:16px;justify-content:center;">
+            <sc-for list="{{ cardTiers }}" as="c" hint-placeholder-count="3">
+              <div style="width:170px;border-radius:12px;border:2px solid #ffce55;background:linear-gradient(180deg,#7b3fc0,#3a1d72);padding:16px;text-align:center;">
+                <div style="font-size:18px;font-weight:900;color:#fff;margin-bottom:6px;">{{ c.name }}</div>
+                <div style="font-size:13px;color:#ffe9b0;margin-bottom:10px;">{{ c.req }}</div>
+                <div style="font-size:20px;font-weight:900;color:#8bff6a;">{{ c.reward }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isCatCheer }}" hint-placeholder-val="{{ false }}">
+          <img src="uploads/pasted-1784103227961-0.png" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;">
+        </sc-if>
+
+        <sc-if value="{{ isCatTreasure }}" hint-placeholder-val="{{ false }}">
+          <img src="uploads/pasted-1784103065452-0.png" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;">
+        </sc-if>
+
+        <sc-if value="{{ isCatCopper }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;font-size:48px;font-weight:900;color:#ffd85a;text-shadow:0 4px 10px #000;letter-spacing:6px;margin-bottom:10px;">免費銅幣</div>
+          <div style="text-align:center;font-size:14px;font-weight:700;color:#ffe27a;margin-bottom:20px;">每 30 分鐘可免費領取一次銅幣</div>
+          <div style="border-radius:10px;border:2px solid #ffce55;background:rgba(60,10,10,.4);padding:24px;text-align:center;">
+            <div style="font-size:32px;font-weight:900;color:#fff;margin-bottom:10px;">50,000 銅幣</div>
+            <div style="font-size:14px;color:#cbb8ee;margin-bottom:16px;">下次可領取倒數：00:29</div>
+            <div style="display:inline-block;padding:10px 40px;border-radius:24px;background:linear-gradient(180deg,#ffe27a,#d9a020);border:2px solid #fff3c0;font-size:16px;font-weight:900;color:#5a3800;">立即領取</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ recoHasImage }}" hint-placeholder-val="{{ true }}">
+          <div style="position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;">
+            <img src="{{ recoImageSrc }}" style="width:100%;height:100%;object-fit:contain;">
+            <div onClick="{{ closeActivity }}" style="position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:30%;height:8%;cursor:pointer;"></div>
+            <div onClick="{{ closeActivity }}" style="position:absolute;right:2%;top:2%;width:6%;height:6%;cursor:pointer;"></div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isRecoNoImage }}" hint-placeholder-val="{{ false }}">
+          <div style="position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#2a1a46,#0a0620);display:flex;align-items:center;justify-content:center;">
+            <img src="uploads/pasted-1784102755651-0.png" style="width:220px;object-fit:contain;">
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isNoticeTab }}" hint-placeholder-val="{{ false }}">
+          <div style="border-radius:10px;border:2px solid #ffce55;background:rgba(40,18,80,.5);padding:24px;max-width:560px;">
+            <div style="font-size:24px;font-weight:900;color:#ffd85a;margin-bottom:6px;">{{ activeNotice.title }}</div>
+            <div style="font-size:13px;color:#cbb8ee;margin-bottom:16px;">{{ activeNotice.date }}</div>
+            <div style="font-size:15px;color:#fff;line-height:1.8;">{{ activeNotice.body }}</div>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ========== VIP TIER MODAL ========== -->
+  <sc-if value="{{ showVip }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;top:0;width:100%;height:100%;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;">
+      <div style="position:relative;width:1676px;max-width:96%;">
+        <img src="uploads/會員階級說明-b094e40f.png" style="width:100%;display:block;border-radius:14px;">
+        <div onClick="{{ closeVip }}" style="position:absolute;right:2.5%;top:3%;width:5%;height:9%;cursor:pointer;"></div>
+      </div>
+    </div>
+  </sc-if>
+
+  </div><!-- /顯示安全區 -->
+
+</div>
+</div><helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#15101f;font-family:'Noto Sans TC',sans-serif;}
+  @keyframes arrow-blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+  #menu-toggle-arrow{animation:arrow-blink 1.2s ease-in-out infinite;}
+  a{color:#ffd85a;} a:hover{color:#ffe98a;}
+  *{box-sizing:border-box;}
+  #game-scroller{scrollbar-width:none;}
+  #game-scroller::-webkit-scrollbar{display:none;}
+</style>
+</helmet>
+
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = (() => {
+    const cols = [
+      { tall: true, stack: false, hasSlot: true, art: false, id: 'slot-frog', name: '青蛙大仙', ph: '青蛙大仙', allCoin: true },
+      { tall: false, stack: true, hasSlot: true, art: false, topId: 'slot-tenma', topName: '天魔信長', topPh: '天魔信長', botId: 'slot-bawang', botName: '霸王之戰', botPh: '霸王之戰' },
+      { tall: false, stack: true, hasSlot: true, art: false, topId: 'slot-sheri', topName: '射日傳奇', topPh: '射日傳奇', botId: 'slot-douzhen', botName: '逗陣弄獅', botPh: '逗陣弄獅' },
+      { tall: true, stack: false, hasSlot: true, art: false, id: 'slot-bee', name: '萌蜂派對', ph: '萌蜂派對', allCoin: false },
+      { tall: false, stack: true, hasSlot: true, art: false, topId: 'slot-dj', topName: '幻影電音', topPh: '幻影電音', botId: 'slot-starwar', botName: '星戰啟航', botPh: '星戰啟航' }
+    ];
+    const talls = [
+      { id: 'slot-frog', name: '青蛙大仙' },
+      { id: 'slot-bee', name: '萌蜂派對' }
+    ];
+    const smalls = [
+      { id: 'slot-tenma', name: '天魔信長' },
+      { id: 'slot-bawang', name: '霸王之戰' },
+      { id: 'slot-sheri', name: '射日傳奇' },
+      { id: 'slot-douzhen', name: '逗陣弄獅' },
+      { id: 'slot-dj', name: '幻影電音' },
+      { id: 'slot-starwar', name: '星戰啟航' }
+    ];
+    let ti = 0, si = 0;
+    const rhythm = ['tall', 'stack', 'stack', 'tall', 'stack'];
+    for (let i = 0; i < 30; i++) {
+      const t = rhythm[i % rhythm.length];
+      if (t === 'tall') {
+        const g = talls[ti % talls.length]; ti++;
+        cols.push({ tall: true, stack: false, hasSlot: true, art: false, id: g.id, name: g.name, ph: g.name, allCoin: i % 7 === 0 });
+      } else {
+        const a = smalls[si % smalls.length]; si++;
+        const b = smalls[si % smalls.length]; si++;
+        cols.push({ tall: false, stack: true, hasSlot: true, art: false, topId: a.id, topName: a.name, topPh: a.name, botId: b.id, botName: b.name, botPh: b.name });
+      }
+    }
+    return { columns: cols };
+  })();
+
+  activityState = { showActivity: false, activeTab: 'activity', category: 'moqian', noticeIndex: 0, recoGame: 'frog' };
+  marqueeState = { index: 0 };
+  jackpotState = { index: 0, exiting: false };
+  catState = { active: null };
+  catOrder = ['slot', 'special', 'fish', 'table', 'rocket', 'jp', 'classic', 'scratch'];
+  selectCat = {};
+  chatIconState = { left: 48, top: 530 };
+  jackpotFaces = ['uploads/face_05.png', 'uploads/face_07.png', 'uploads/face_08.png', 'uploads/face_17.png'];
+  jackpotWinners = [
+    { id: 'slot-jackpot-1', nickname: '六本著作', game: '大運西遊', amount: '1,007,000' },
+    { id: 'slot-jackpot-2', nickname: '阿龍發哥', game: '天魔信長', amount: '1,865,420' },
+    { id: 'slot-jackpot-3', nickname: '金城武神', game: '霸王之戰', amount: '3,742,110' },
+    { id: 'slot-jackpot-4', nickname: '小雨飄飄', game: '射日傳奇', amount: '987,650' },
+    { id: 'slot-jackpot-5', nickname: '大寶貝兒', game: '萌蜂派對', amount: '4,521,308' }
+  ];
+  marqueeMessages = [
+    { channel: '[全頻]', name: '越兜越順勢：', text: '麻煩官方大大幫加狀態好嗎謝謝' },
+    { channel: '[全頻]', name: '湯圓小公主：', text: '睡覺覺了剛回來全身濕答答' },
+    { channel: '[全頻]', name: '阿吉仔：', text: '青蛙大仙這次爆分了謝謝老天' },
+    { channel: '[全頻]', name: '小資理財王：', text: '有沒有人跟我一樣今天連續三場都中獎' },
+    { channel: '[全頻]', name: '夜貓子：', text: '星城刮好運中了1萬銅幣開心' }
+  ];
+  vipState = { show: false };
+  menuState = { open: true };
+
+  openVip = () => { this.vipState.show = true; this.forceUpdate(); };
+  closeVip = () => { this.vipState.show = false; this.forceUpdate(); };
+
+  constructor(props) {
+    super(props);
+    this.catOrder.forEach((key, i) => {
+      this.selectCat[key] = () => {
+        this.catState.active = key;
+        const el = document.getElementById('game-scroller');
+        if (el) el.scrollLeft = 0;
+        this.forceUpdate();
+      };
+    });
+  }
+
+  toggleMenu = () => { this.menuState.open = !this.menuState.open; this.forceUpdate(); };
+
+  openActivity = () => { this.activityState.showActivity = true; this.forceUpdate(); };
+  closeActivity = () => { this.activityState.showActivity = false; this.forceUpdate(); };
+  selectActivityTab = () => { this.activityState.activeTab = 'activity'; this.forceUpdate(); };
+  selectRecoTab = () => { this.activityState.activeTab = 'reco'; this.forceUpdate(); };
+  selectNoticeTab = () => { this.activityState.activeTab = 'notice'; this.forceUpdate(); };
+  selectRecoGame = (key) => () => { this.activityState.recoGame = key; this.forceUpdate(); };
+  selectCategory = (key) => () => { this.activityState.category = key; this.forceUpdate(); };
+  selectMoqian = () => { this.activityState.activeTab = 'activity'; this.activityState.category = 'moqian'; this.forceUpdate(); };
+  selectNotice = (i) => () => { this.activityState.noticeIndex = i; this.forceUpdate(); };
+
+  renderVals() {
+    const isActivityTab = this.activityState.activeTab === 'activity';
+    const isRecoTab = this.activityState.activeTab === 'reco';
+    const isNoticeTab = this.activityState.activeTab === 'notice';
+    const noticeRaw = [
+      { title: '系統維護公告', date: '2026/07/10', body: '將於07/15 02:00-04:00進行系統維護，期間暫停服務，造成不便敬請見諒。' },
+      { title: '儲值優惠加碼', date: '2026/07/08', body: '即日起儲值滿額加碼贈送金幣，詳情請洽客服。' },
+      { title: '新遊戲上線', date: '2026/07/05', body: '全新遊戲「幻影電音」正式上線，快來體驗！' }
+    ];
+    const noticeIndex = this.activityState.noticeIndex;
+    const noticeItems = noticeRaw.map((n, i) => ({ ...n, select: this.selectNotice(i), borderColor: i === noticeIndex ? '#ffd85a' : 'transparent' }));
+    const menuOpen = this.menuState.open;
+    return {
+      menuTransform: menuOpen ? 'translateX(0)' : 'translateX(-120%)',
+      menuOpacity: menuOpen ? 1 : 0,
+      menuPointerEvents: menuOpen ? 'auto' : 'none',
+      toggleMenu: this.toggleMenu,
+      toggleLeft: menuOpen ? '141px' : '11px',
+      menuArrowFlip: menuOpen ? 'rotate(-90deg) scale(1.6) translateX(20px)' : 'rotate(90deg) scale(1.6) translateX(-20px)',
+      gameLeft: menuOpen ? '13.5%' : '3%',
+      gameWidth: menuOpen ? '86.5%' : '97%',
+      columns: this.state.columns,
+      displayColumns: this._getDisplayColumns(),
+      selectCat: this.selectCat,
+      slotBg: this.catState.active === 'slot' ? "url('uploads/GameSortText_Slot5.png')" : "url(\"./gamesorttext_slot-mriysvxw.png\")",
+      specialBg: this.catState.active === 'special' ? "url('uploads/GameSortText_Special5.png')" : "url(\"./gamesorttext_special-mriyumsg.png\")",
+      fishBg: this.catState.active === 'fish' ? "url('uploads/GameSortText_fish5.png')" : "url(\"./gamesorttext_fish-mriyxr15.png\")",
+      tableBg: this.catState.active === 'table' ? "url('uploads/GameSortText_table5.png')" : "url(\"./gamesorttext_table-mriz0d4x.png\")",
+      rocketBg: this.catState.active === 'rocket' ? "url('uploads/GameSortText_Rocket5.png')" : "url(\"./gamesorttext_rocket-mriz16qa.png\")",
+      jpBg: this.catState.active === 'jp' ? "url('uploads/GameSortText_JP5.png')" : "url(\"./gamesorttext_jp-mriz2a8l.png\")",
+      classicBg: this.catState.active === 'classic' ? "url('uploads/GameSortText_Classic5.png')" : "url(\"./gamesorttext_classic-mriz2s1m.png\")",
+      scratchBg: this.catState.active === 'scratch' ? "url('uploads/刮刮卡icon.png')" : "url('uploads/刮刮卡.png')",
+      chatIconLeft: this.chatIconState.left + 'px',
+      chatIconTop: this.chatIconState.top + 'px',
+      jackpotNickname: this.jackpotWinners[this.jackpotState.index].nickname,
+      jackpotGame: this.jackpotWinners[this.jackpotState.index].game,
+      jackpotAmount: this.jackpotWinners[this.jackpotState.index].amount,
+      jackpotAvatarId: this.jackpotWinners[this.jackpotState.index].id,
+      jackpotAvatarSrc: this.jackpotFaces[this.jackpotState.index % this.jackpotFaces.length],
+      jackpotTransform: this.jackpotState.exiting ? 'translateX(40px)' : 'translateX(0)',
+      jackpotOpacity: this.jackpotState.exiting ? 0 : 1,
+      marqueeChannel: this.marqueeMessages[this.marqueeState.index].channel,
+      marqueeName: this.marqueeMessages[this.marqueeState.index].name,
+      marqueeText: this.marqueeMessages[this.marqueeState.index].text,
+      showActivity: this.activityState.showActivity,
+      activeTab: this.activityState.activeTab,
+      isActivityTab: isActivityTab,
+      isRecoTab: isRecoTab,
+      isNoticeTab: isNoticeTab,
+      headerTitle: isActivityTab ? '活動快訊' : (isRecoTab ? '亮點推薦' : '公告'),
+      activityBorder: isActivityTab ? '#ffd85a' : 'rgba(255,255,255,.25)',
+      recoBorder: isRecoTab ? '#ffd85a' : 'rgba(255,255,255,.25)',
+      noticeBorder: isNoticeTab ? '#ffd85a' : 'rgba(255,255,255,.25)',
+      activityColor: isActivityTab ? '#ffd85a' : '#cbb8ee',
+      recoColor: isRecoTab ? '#ffd85a' : '#cbb8ee',
+      noticeColor: isNoticeTab ? '#ffd85a' : '#cbb8ee',
+      openActivity: this.openActivity,
+      closeActivity: this.closeActivity,
+      selectActivityTab: this.selectActivityTab,
+      selectRecoTab: this.selectRecoTab,
+      selectNoticeTab: this.selectNoticeTab,
+      selectMoqian: this.selectMoqian,
+      noticeItems: noticeItems,
+      noticeIndex: noticeIndex,
+      selectNotice: this.selectNotice,
+      activeNotice: noticeRaw[noticeIndex],
+      newsItems: [
+        { tag: 'HOT', title: '每日摸千萬7/12' },
+        { tag: 'HOT', title: '每日摸千萬7/13' },
+        { tag: 'HOT', title: '每日摸千萬7/14' }
+      ],
+      activityCategories: [
+        { key: 'pass', label: '任務通行證' },
+        { key: 'card', label: '星城回饋卡' },
+        { key: 'cheer', label: '應援圈' },
+        { key: 'treasure', label: '每日挖寶' },
+        { key: 'copper', label: '免費銅幣' }
+      ].map((c) => ({
+        label: c.label,
+        bg: this.activityState.category === c.key ? 'linear-gradient(180deg,#e0263f,#8a0e22)' : 'linear-gradient(180deg,#7b3fc0,#4a1d92)',
+        borderColor: this.activityState.category === c.key ? '#ffd85a' : 'rgba(255,206,85,.5)',
+        select: this.selectCategory(c.key)
+      })),
+      isCatMoqian: isActivityTab && this.activityState.category === 'moqian',
+      isCatPass: isActivityTab && this.activityState.category === 'pass',
+      isCatCard: isActivityTab && this.activityState.category === 'card',
+      isCatCheer: isActivityTab && this.activityState.category === 'cheer',
+      isCatTreasure: isActivityTab && this.activityState.category === 'treasure',
+      isCatCopper: isActivityTab && this.activityState.category === 'copper',
+      passSteps: [
+        { name: '登入遊戲', desc: '每日登入1次', status: '已完成', done: true },
+        { name: '遊玩10局', desc: '任意遊戲', status: '7/10', done: false },
+        { name: '下注100萬', desc: '累積下注金額', status: '45萬/100萬', done: false },
+        { name: '邀請好友', desc: '邀請1位好友', status: '未完成', done: false }
+      ],
+      cardTiers: [
+        { name: '銅卡', req: '連續登入3天', reward: '+2% 回饋' },
+        { name: '銀卡', req: '連續登入7天', reward: '+5% 回饋' },
+        { name: '金卡', req: '連續登入15天', reward: '+10% 回饋' }
+      ],
+      digDays: [
+        { day: 1, reward: '1,000', done: true },
+        { day: 2, reward: '2,000', done: true },
+        { day: 3, reward: '3,000', done: false },
+        { day: 4, reward: '5,000', done: false },
+        { day: 5, reward: '8,000', done: false },
+        { day: 6, reward: '10,000', done: false },
+        { day: 7, reward: '50,000', done: false }
+      ],
+      rewardTiers: [
+        { amount: '10,000,000', winners: '1名' },
+        { amount: '5,000,000', winners: '1名' },
+        { amount: '1,000,000', winners: '3名' },
+        { amount: '100,000', winners: '200名' },
+        { amount: '10,000', winners: '1,200名' }
+      ],
+      recoItems: [
+        { key: 'heima', label: '暗黑馬戲團' },
+        { key: 'shake', label: '沙克盃' },
+        { key: 'dnxy2', label: '大鬧西遊2' },
+        { key: 'gonggou', label: '攻殼機動隊' },
+        { key: 'candy', label: '糖果炸彈' }
+      ].map((g) => ({ ...g, select: this.selectRecoGame(g.key), bg: this.activityState.recoGame === g.key ? 'linear-gradient(90deg,#c0972a,#8a5a10)' : 'linear-gradient(90deg,rgba(90,40,150,.55),rgba(40,18,80,.35))' })),
+      selectFrog: this.selectRecoGame('frog'),
+      frogBg: this.activityState.recoGame === 'frog' ? 'linear-gradient(90deg,#c0972a,#8a5a10)' : 'linear-gradient(90deg,rgba(90,40,150,.55),rgba(40,18,80,.35))',
+      recoHasImage: isRecoTab && ['frog', 'heima', 'shake'].includes(this.activityState.recoGame),
+      recoImageSrc: ({ frog: 'uploads/pasted-1784100104852-0.png', heima: 'uploads/pasted-1784100538399-0.png', shake: 'uploads/pasted-1784100574765-0.png' })[this.activityState.recoGame] || '',
+      isRecoNoImage: isRecoTab && !['frog', 'heima', 'shake'].includes(this.activityState.recoGame),
+      recoSlotId: 'slot-reco-' + this.activityState.recoGame,
+      recoSlotLabel: (({ dnxy2: '大鬧西遊2', gonggou: '攻殼機動隊', candy: '糖果炸彈' })[this.activityState.recoGame] || '') + ' 遊戲畫面',
+      showVip: this.vipState.show,
+      openVip: this.openVip,
+      closeVip: this.closeVip,
+      vipTiers: [
+        { name: '白金', active: true, upgrade: '等級升級', other: '2,000活躍值', fee: '2.0%', cap: '5,000' },
+        { name: '鉑金', active: false, upgrade: '等級升級', other: '20,000活躍值', fee: '1.8%', cap: '5,000' },
+        { name: '鑽石', active: false, upgrade: '等級升級', other: '50,000活躍值', fee: '1.5%', cap: '10,000' },
+        { name: '彩鑽', active: false, upgrade: '透過客服認證', other: '100,000活躍值', fee: '1.0%', cap: '10,000' }
+      ]
+    };
+  }
+
+  _getDisplayColumns() {
+    const cols = this.state.columns;
+    const active = this.catState.active;
+    if (!active) return cols;
+    if (active === 'fish') {
+      // all games become big tiles
+      return cols.map((c) => {
+        if (c.tall) return c;
+        return { tall: true, stack: false, hasSlot: c.hasSlot, art: c.art, id: c.topId, name: c.topName, ph: c.topPh, glyph: c.topGlyph, artBg: c.topArtBg, allCoin: false };
+      });
+    }
+    // other categories: reorder by rotating the list based on category index
+    const idx = this.catOrder.indexOf(active);
+    const n = cols.length;
+    const shift = ((idx * 3) % n + n) % n;
+    return cols.slice(shift).concat(cols.slice(0, shift));
+  }
+
+  componentDidMount() {
+    this._history = [];
+    this._undoHandler = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        const fn = this._history.pop();
+        if (fn) fn();
+      }
+    };
+    window.addEventListener('keydown', this._undoHandler);
+    this._wire();
+    this._wireChatIcon();
+    this._wireAllDraggable();
+    this._marqueeTimer = setInterval(() => {
+      this.marqueeState.index = (this.marqueeState.index + 1) % this.marqueeMessages.length;
+      this.forceUpdate();
+    }, 4000);
+    this._jackpotTimer = setInterval(() => {
+      this.jackpotState.exiting = true;
+      this.forceUpdate();
+      setTimeout(() => {
+        this.jackpotState.index = (this.jackpotState.index + 1) % this.jackpotWinners.length;
+        this.jackpotState.exiting = false;
+        this.forceUpdate();
+      }, 300);
+    }, 5000);
+  }
+  componentWillUnmount() {
+    if (this._marqueeTimer) clearInterval(this._marqueeTimer);
+    if (this._jackpotTimer) clearInterval(this._jackpotTimer);
+    if (this._undoHandler) window.removeEventListener('keydown', this._undoHandler);
+  }
+
+  _pushHistory(undoFn) {
+    this._history.push(undoFn);
+    if (this._history.length > 50) this._history.shift();
+  }
+  componentDidUpdate() { this._wire(); this._wireChatIcon(); this._wireAllDraggable(); }
+
+  _wireAllDraggable() {
+    const root = document.querySelector('[data-lobby-root]');
+    if (!root) return;
+    const rootW = root.offsetWidth || 1600, rootH = root.offsetHeight || 720;
+    const abs = Array.from(root.querySelectorAll('*')).filter((el) => el.style && el.style.position === 'absolute');
+    const isContainer = (el) => el.offsetWidth >= rootW * 0.6 && el.offsetHeight >= rootH * 0.6;
+    const candidates = abs.filter((el) => !isContainer(el));
+    const set = new Set(candidates);
+    candidates.forEach((el) => {
+      let p = el.parentElement, nested = false;
+      while (p && p !== root) { if (set.has(p)) { nested = true; break; } p = p.parentElement; }
+      if (nested) return;
+      this._wireDragEl(el);
+    });
+    Array.from(root.querySelectorAll('[data-draggable]')).forEach((el) => this._wireDragEl(el));
+  }
+
+  _wireDragEl(el) {
+    {
+      if (el._dragWiredAll) return;
+      el._dragWiredAll = true;
+      el.dataset.baseTransform = el.style.transform || '';
+      el.style.cursor = 'grab';
+      let down = false, startX = 0, startY = 0, baseX = 0, baseY = 0, moved = false;
+      el.addEventListener('mousedown', (e) => {
+        down = true; moved = false;
+        startX = e.clientX; startY = e.clientY;
+        baseX = parseFloat(el.dataset.dx) || 0;
+        baseY = parseFloat(el.dataset.dy) || 0;
+        e.stopPropagation();
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!down) return;
+        let dx = e.clientX - startX, dy = e.clientY - startY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+        if (!moved) return;
+        if (e.shiftKey) { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0; }
+        el.style.cursor = 'grabbing';
+        el.style.zIndex = 999;
+        el.dataset.dx = baseX + dx;
+        el.dataset.dy = baseY + dy;
+        el.style.transform = `translate(${el.dataset.dx}px,${el.dataset.dy}px) ${el.dataset.baseTransform}`;
+      });
+      window.addEventListener('mouseup', () => {
+        if (!down) return;
+        down = false;
+        el.style.cursor = 'grab';
+        if (moved) this._pushHistory(() => {
+          el.dataset.dx = baseX; el.dataset.dy = baseY;
+          el.style.transform = `translate(${baseX}px,${baseY}px) ${el.dataset.baseTransform}`;
+        });
+      });
+      el.addEventListener('click', (e) => {
+        if (moved) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+    }
+  }
+
+  _wireChatIcon() {
+    const el = document.getElementById('chat-bubble-icon');
+    if (!el || el._dragWired) return;
+    el._dragWired = true;
+    let down = false, startX = 0, startY = 0, startL = 0, startT = 0;
+    el.addEventListener('mousedown', (e) => {
+      down = true;
+      startX = e.clientX; startY = e.clientY;
+      startL = this.chatIconState.left; startT = this.chatIconState.top;
+      el.style.cursor = 'grabbing';
+      e.preventDefault();
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!down) return;
+      let dx = e.clientX - startX, dy = e.clientY - startY;
+      if (e.shiftKey) { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0; }
+      this.chatIconState.left = startL + dx;
+      this.chatIconState.top = startT + dy;
+      this.forceUpdate();
+    });
+    window.addEventListener('mouseup', () => {
+      if (!down) return;
+      if (this.chatIconState.left !== startL || this.chatIconState.top !== startT) {
+        this._pushHistory(() => {
+          this.chatIconState.left = startL;
+          this.chatIconState.top = startT;
+          this.forceUpdate();
+        });
+      }
+      down = false;
+      el.style.cursor = 'grab';
+    });
+  }
+
+  _wire() {
+    const el = document.getElementById('game-scroller');
+    if (!el || el._dragWired) return;
+    el._dragWired = true;
+    let down = false, startX = 0, startL = 0, moved = false;
+    el.addEventListener('mousedown', (e) => {
+      down = true; moved = false;
+      startX = e.pageX; startL = el.scrollLeft;
+      el.style.cursor = 'grabbing';
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!down) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 3) moved = true;
+      el.scrollLeft = startL - dx;
+    });
+    window.addEventListener('mouseup', () => {
+      down = false;
+      el.style.cursor = 'grab';
+    });
+    el.addEventListener('wheel', (e) => {
+      if (e.deltaY && !e.shiftKey) { el.scrollLeft += e.deltaY; e.preventDefault(); }
+    }, { passive: false });
+    // swallow the click that ends a drag so cards don't fire
+    el.addEventListener('click', (e) => {
+      if (moved) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  }
+}
+</script>
+</body>
+</html>
